@@ -1,0 +1,4 @@
+venv_roulette_dev/
+.vscode/
+__pycache__/
+*.pyc
