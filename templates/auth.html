@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Авторизация{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='auth.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Days+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- React-градиент -->
+    <div id="gradient-root"></div>
+
+    <div class="container">
+        <div class="tabs">
+            <a href="{{ url_for('auth') }}" class="tab {% if request.endpoint == 'auth' %}active{% endif %}">Вход</a>
+            <a href="{{ url_for('register') }}" class="tab {% if request.endpoint == 'register' %}active{% endif %}">Регистрация</a>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='dist/bundle.js') }}"></script>
+</body>
+</html>
